@@ -1264,12 +1264,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      padding: 16px 22px;
-      min-height: 58px;
+      gap: 9px;
+      padding: 15px 16px;
+      min-height: 56px;
       border-radius: var(--radius-md);
-      font-size: 1.04rem;
+      font-size: 0.98rem;
       font-weight: 800;
+      white-space: nowrap;
       color: #03150e;
       background: linear-gradient(135deg, #25d366 0%, #10b981 55%, #059669 100%);
       box-shadow:
@@ -1300,9 +1301,11 @@
     }
 
     .share-secondary-row .btn-secondary {
-      padding: 12px 12px;
+      padding: 12px 10px;
       min-height: 48px;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
+      gap: 6px;
+      white-space: nowrap;
     }
 
     .btn-restart-subtle {
@@ -1323,6 +1326,7 @@
       font-size: 0.85rem;
       color: var(--text-secondary);
       white-space: pre-wrap;
+      unicode-bidi: plaintext;
       line-height: 1.65;
       user-select: all;
     }
@@ -1838,7 +1842,7 @@
             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.2h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.07c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.95-4.38-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.14.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.08.12.08.7-.16 1.38z"/>
             </svg>
-            <span id="btn-whatsapp-label">ابعت نتيجتك لمينا على واتساب</span>
+            <span id="btn-whatsapp-label">ابعت النتيجة على واتساب</span>
           </button>
 
           <div class="share-secondary-row">
@@ -2766,7 +2770,7 @@
         ];
 
         if (RESULT_DELIVERY.siteUrl) {
-          lines.push("", `جرّب التحدي: ${RESULT_DELIVERY.siteUrl}`);
+          lines.push("", "جرّب التحدي:", RESULT_DELIVERY.siteUrl);
         } else {
           lines.push("", "MINA NABIL STUDIO • تحدي الـ 20 سؤال");
         }
@@ -2777,9 +2781,10 @@
         sfxClick();
         const text = buildShareText();
         const cleanPhone = String(RESULT_DELIVERY.whatsappNumber || "").replace(/\D/g, "");
+        // Use api.whatsapp.com/send directly — wa.me's 302 redirect corrupts 4-byte emojis into U+FFFD
         const url = cleanPhone
-          ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(text)}`
-          : `https://wa.me/?text=${encodeURIComponent(text)}`;
+          ? `https://api.whatsapp.com/send?phone=${cleanPhone}&text=${encodeURIComponent(text)}`
+          : `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
 
         el.sharePreviewBox.textContent = text;
         el.sharePreviewBox.classList.add("is-visible");
