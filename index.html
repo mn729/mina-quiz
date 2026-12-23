@@ -1252,6 +1252,135 @@
       color: var(--coral-bright);
     }
 
+    /* 10s WhatsApp Auto-Redirect Countdown */
+    .wa-countdown-card {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(16, 185, 129, 0.11);
+      border: 1px solid rgba(52, 211, 153, 0.36);
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.14);
+      text-align: right;
+    }
+
+    .wa-countdown-card.is-visible {
+      display: flex;
+    }
+
+    .wa-countdown-card.is-paused {
+      background: rgba(255, 255, 255, 0.045);
+      border-color: rgba(255, 255, 255, 0.13);
+      box-shadow: none;
+    }
+
+    .wa-countdown-card.is-done {
+      background: rgba(14, 165, 233, 0.12);
+      border-color: rgba(56, 189, 248, 0.42);
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.16);
+    }
+
+    .wa-countdown-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .wa-countdown-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .wa-countdown-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #03150e;
+      background: linear-gradient(135deg, #25d366 0%, #10b981 100%);
+      box-shadow: 0 0 14px rgba(37, 211, 102, 0.45);
+      flex-shrink: 0;
+    }
+
+    .wa-countdown-card.is-paused .wa-countdown-badge {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--text-secondary);
+      box-shadow: none;
+    }
+
+    .wa-countdown-card.is-done .wa-countdown-badge {
+      background: var(--blue);
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+    }
+
+    .wa-countdown-text {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #d1fae5;
+      line-height: 1.45;
+    }
+
+    .wa-countdown-card.is-paused .wa-countdown-text {
+      color: var(--text-secondary);
+    }
+
+    .wa-countdown-card.is-done .wa-countdown-text {
+      color: #e0f2fe;
+    }
+
+    .wa-countdown-cancel {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #fecdd3;
+      background: rgba(244, 63, 94, 0.18);
+      border: 1px solid rgba(251, 113, 133, 0.42);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.2s ease, transform 0.2s var(--ease-spring);
+    }
+
+    @media (hover: hover) {
+      .wa-countdown-cancel:hover {
+        background: rgba(244, 63, 94, 0.3);
+      }
+    }
+
+    .wa-countdown-cancel:active {
+      transform: scale(0.94);
+    }
+
+    .wa-countdown-track {
+      width: 100%;
+      height: 5px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+    }
+
+    .wa-countdown-bar {
+      height: 100%;
+      width: 100%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(270deg, #25d366 0%, #10b981 55%, #0ea5e9 100%);
+      transition: width 1s linear;
+    }
+
+    .wa-countdown-card.is-paused .wa-countdown-bar {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
     .result-actions {
       display: flex;
       flex-direction: column;
@@ -1837,12 +1966,25 @@
           <input id="player-name-input" class="share-name-input" type="text" maxlength="28" placeholder="مثلاً: يوسف، بيتر، مارينا..." autocomplete="name" />
         </div>
 
+        <div id="wa-countdown-card" class="wa-countdown-card" role="status" aria-live="polite">
+          <div class="wa-countdown-top">
+            <div class="wa-countdown-info">
+              <span id="wa-countdown-num" class="wa-countdown-badge tabular-nums">10</span>
+              <span id="wa-countdown-text" class="wa-countdown-text">جاري فتح واتساب لإرسال نتيجتك لمينا خلال 10 ثوانٍ...</span>
+            </div>
+            <button id="btn-cancel-countdown" class="wa-countdown-cancel" type="button">إيقاف</button>
+          </div>
+          <div class="wa-countdown-track" aria-hidden="true">
+            <div id="wa-countdown-bar" class="wa-countdown-bar"></div>
+          </div>
+        </div>
+
         <div class="result-actions">
           <button id="btn-whatsapp" class="btn-whatsapp" type="button">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.2h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.07c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.95-4.38-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.14.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.08.12.08.7-.16 1.38z"/>
             </svg>
-            <span id="btn-whatsapp-label">ابعت النتيجة على واتساب</span>
+            <span id="btn-whatsapp-label">ابعت لمينا على واتساب</span>
           </button>
 
           <div class="share-secondary-row">
@@ -2103,7 +2245,8 @@
          ============================================ */
       const RESULT_DELIVERY = {
         siteUrl: "https://mn729.github.io/mina-quiz/",
-        whatsappNumber: "",
+        whatsappNumber: "201003922905",
+        autoRedirectSeconds: 10,
         formspreeUrl: "",
         googleForm: {
           actionUrl: "",
@@ -2129,6 +2272,8 @@
         soundEnabled: true,
         reviewFilter: "all",
         submittedRun: false,
+        waTimer: null,
+        waRemaining: 0,
         sessionQuestions: [],
         responses: []
       };
@@ -2148,6 +2293,11 @@
         btnHome: document.getElementById("btn-home"),
         btnNext: document.getElementById("btn-next"),
         btnNextLabel: document.getElementById("btn-next-label"),
+        waCountdownCard: document.getElementById("wa-countdown-card"),
+        waCountdownNum: document.getElementById("wa-countdown-num"),
+        waCountdownText: document.getElementById("wa-countdown-text"),
+        waCountdownBar: document.getElementById("wa-countdown-bar"),
+        btnCancelCountdown: document.getElementById("btn-cancel-countdown"),
         btnWhatsapp: document.getElementById("btn-whatsapp"),
         btnNativeShare: document.getElementById("btn-native-share"),
         btnShare: document.getElementById("btn-share"),
@@ -2369,8 +2519,16 @@
       /* ============================================
          Screen Navigation
          ============================================ */
+      function clearWhatsAppTimer() {
+        if (state.waTimer) {
+          clearInterval(state.waTimer);
+          state.waTimer = null;
+        }
+      }
+
       function showScreen(name) {
         stopConfetti();
+        if (name !== "result") clearWhatsAppTimer();
         state.screen = name;
         Object.entries(screens).forEach(([key, node]) => {
           node.classList.toggle("is-active", key === name);
@@ -2654,6 +2812,9 @@
 
         // Optional background delivery (runs only when Formspree or Google Form is configured)
         submitResultIfConfigured();
+
+        // Start 10-second countdown to auto-open Mina's WhatsApp chat with the score pre-filled
+        startWhatsAppCountdown();
       }
 
       function updateFilterTabs() {
@@ -2777,30 +2938,109 @@
         return lines.join("\n");
       }
 
-      function handleWhatsAppSend() {
-        sfxClick();
-        const text = buildShareText();
+      function formatSecondsArabic(n) {
+        if (n === 1) return "ثانية واحدة";
+        if (n === 2) return "ثانيتين";
+        if (n >= 3 && n <= 10) return `${n} ثوانٍ`;
+        return `${n} ثانية`;
+      }
+
+      function buildWhatsAppUrl(text) {
         const cleanPhone = String(RESULT_DELIVERY.whatsappNumber || "").replace(/\D/g, "");
         // Use api.whatsapp.com/send directly — wa.me's 302 redirect corrupts 4-byte emojis into U+FFFD
-        const url = cleanPhone
+        return cleanPhone
           ? `https://api.whatsapp.com/send?phone=${cleanPhone}&text=${encodeURIComponent(text)}`
           : `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+      }
+
+      function pauseWhatsAppCountdown(message, isDone = false) {
+        clearWhatsAppTimer();
+        el.waCountdownCard.classList.add("is-visible");
+        el.waCountdownCard.classList.toggle("is-paused", !isDone);
+        el.waCountdownCard.classList.toggle("is-done", isDone);
+        el.waCountdownNum.textContent = isDone ? "✓" : "⏸";
+        el.waCountdownText.textContent = message;
+        el.btnCancelCountdown.style.display = "none";
+        if (isDone) {
+          el.waCountdownBar.style.width = "0%";
+        }
+      }
+
+      function startWhatsAppCountdown() {
+        const totalSec = Number(RESULT_DELIVERY.autoRedirectSeconds) || 0;
+        const cleanPhone = String(RESULT_DELIVERY.whatsappNumber || "").replace(/\D/g, "");
+        if (totalSec <= 0 || !cleanPhone) {
+          el.waCountdownCard.classList.remove("is-visible");
+          return;
+        }
+
+        clearWhatsAppTimer();
+        state.waRemaining = totalSec;
+
+        el.waCountdownCard.className = "wa-countdown-card is-visible";
+        el.waCountdownNum.textContent = String(state.waRemaining);
+        el.waCountdownText.textContent = `جاري فتح شات مينا على واتساب خلال ${formatSecondsArabic(state.waRemaining)}...`;
+        el.btnCancelCountdown.style.display = "inline-flex";
+        el.waCountdownBar.style.transition = "none";
+        el.waCountdownBar.style.width = "100%";
+
+        requestAnimationFrame(() => {
+          void el.waCountdownBar.offsetWidth;
+          el.waCountdownBar.style.transition = "width 1s linear";
+          el.waCountdownBar.style.width = `${((state.waRemaining - 1) / totalSec) * 100}%`;
+        });
+
+        state.waTimer = setInterval(() => {
+          if (state.screen !== "result") {
+            clearWhatsAppTimer();
+            return;
+          }
+          state.waRemaining -= 1;
+          if (state.waRemaining <= 0) {
+            clearWhatsAppTimer();
+            openWhatsAppChat(true);
+            return;
+          }
+          el.waCountdownNum.textContent = String(state.waRemaining);
+          el.waCountdownText.textContent = `جاري فتح شات مينا على واتساب خلال ${formatSecondsArabic(state.waRemaining)}...`;
+          el.waCountdownBar.style.width = `${((state.waRemaining - 1) / totalSec) * 100}%`;
+        }, 1000);
+      }
+
+      function openWhatsAppChat(isAuto = false) {
+        const text = buildShareText();
+        const url = buildWhatsAppUrl(text);
 
         el.sharePreviewBox.textContent = text;
         el.sharePreviewBox.classList.add("is-visible");
 
+        if (isAuto) {
+          pauseWhatsAppCountdown("تم تحويلك لشات مينا على واتساب — اضغط إرسال جوه الشات (أو اضغط الزر تحت لو ما فتحش)", true);
+          const win = window.open(url, "_blank", "noopener,noreferrer");
+          if (!win) {
+            window.location.href = url;
+          }
+          return;
+        }
+
+        pauseWhatsAppCountdown("تم فتح شات مينا على واتساب — اضغط إرسال جوه الشات ✓", true);
         const win = window.open(url, "_blank", "noopener,noreferrer");
         if (!win) {
           window.location.href = url;
         }
-        showToast(
-          cleanPhone ? "بيفتح شات مينا على واتساب..." : "اختار شات مينا في واتساب واضغط إرسال",
-          "💚"
-        );
+        showToast("بيفتح شات مينا على واتساب...", "💚");
+      }
+
+      function handleWhatsAppSend() {
+        sfxClick();
+        openWhatsAppChat(false);
       }
 
       async function handleNativeShare() {
         sfxClick();
+        if (state.waTimer) {
+          pauseWhatsAppCountdown("تم إيقاف العداد — تقدر تبعتها لمينا على واتساب في أي وقت", false);
+        }
         const text = buildShareText();
         el.sharePreviewBox.textContent = text;
         el.sharePreviewBox.classList.add("is-visible");
@@ -3045,17 +3285,37 @@
       /* ============================================
          Event Listeners & Keyboard Shortcuts
          ============================================ */
+      el.btnCancelCountdown.addEventListener("click", () => {
+        sfxClick();
+        pauseWhatsAppCountdown("تم إيقاف الفتح التلقائي — تقدر تبعتها لمينا وقت ما تحب", false);
+      });
+
       el.btnStart.addEventListener("click", startQuiz);
       el.btnRestart.addEventListener("click", startQuiz);
       el.btnNext.addEventListener("click", goToNext);
       el.btnWhatsapp.addEventListener("click", handleWhatsAppSend);
       el.btnNativeShare.addEventListener("click", handleNativeShare);
-      el.btnShare.addEventListener("click", handleShare);
+      el.btnShare.addEventListener("click", () => {
+        if (state.waTimer) {
+          pauseWhatsAppCountdown("تم إيقاف العداد — تقدر تبعتها لمينا على واتساب في أي وقت", false);
+        }
+        handleShare();
+      });
 
       if (el.heroNameInput) {
         el.heroNameInput.addEventListener("input", (e) => syncPlayerName(e.target.value));
       }
-      el.playerNameInput.addEventListener("input", (e) => syncPlayerName(e.target.value));
+      el.playerNameInput.addEventListener("focus", () => {
+        if (state.waTimer) {
+          pauseWhatsAppCountdown("تم إيقاف العداد عشان تكتب اسمك براحتك — اضغط إرسال تحت لما تخلص", false);
+        }
+      });
+      el.playerNameInput.addEventListener("input", (e) => {
+        syncPlayerName(e.target.value);
+        if (state.waTimer) {
+          pauseWhatsAppCountdown("تم إيقاف العداد عشان تكتب اسمك براحتك — اضغط إرسال تحت لما تخلص", false);
+        }
+      });
 
       el.btnHome.addEventListener("click", () => {
         sfxClick();
@@ -3067,6 +3327,9 @@
       el.filterTabs.forEach((tab) => {
         tab.addEventListener("click", () => {
           sfxClick();
+          if (state.waTimer) {
+            pauseWhatsAppCountdown("تم إيقاف العداد عشان تراجع إجاباتك براحتك", false);
+          }
           state.reviewFilter = tab.dataset.filter;
           updateFilterTabs();
           renderReviewList();
