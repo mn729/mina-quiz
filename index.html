@@ -1186,10 +1186,130 @@
       box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18);
     }
 
+    .hero-name-wrap {
+      margin-bottom: 14px;
+      text-align: right;
+    }
+
+    .hero-name-input {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      text-align: center;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .hero-name-input::placeholder {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .hero-name-input:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(16, 185, 129, 0.65);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+    }
+
+    .auto-send-status {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin: -8px auto 18px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 700;
+      max-width: 100%;
+    }
+
+    .auto-send-status.is-visible {
+      display: inline-flex;
+    }
+
+    .auto-send-status.is-sending {
+      background: var(--blue-soft);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: var(--blue-bright);
+    }
+
+    .auto-send-status.is-sent {
+      background: var(--emerald-soft);
+      border: 1px solid rgba(52, 211, 153, 0.42);
+      color: var(--emerald-bright);
+    }
+
+    .auto-send-status.is-error {
+      background: var(--coral-soft);
+      border: 1px solid rgba(251, 113, 133, 0.38);
+      color: var(--coral-bright);
+    }
+
     .result-actions {
       display: flex;
       flex-direction: column;
       gap: 10px;
+    }
+
+    .btn-whatsapp {
+      position: relative;
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 22px;
+      min-height: 58px;
+      border-radius: var(--radius-md);
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: #03150e;
+      background: linear-gradient(135deg, #25d366 0%, #10b981 55%, #059669 100%);
+      box-shadow:
+        0 10px 28px rgba(16, 185, 129, 0.34),
+        0 0 0 1px rgba(255, 255, 255, 0.22) inset;
+      transition: transform 0.22s var(--ease-spring), box-shadow 0.25s var(--ease-out), filter 0.2s ease;
+      overflow: hidden;
+    }
+
+    @media (hover: hover) {
+      .btn-whatsapp:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.06);
+        box-shadow:
+          0 14px 36px rgba(37, 211, 102, 0.42),
+          0 0 0 1px rgba(255, 255, 255, 0.3) inset;
+      }
+    }
+
+    .btn-whatsapp:active {
+      transform: scale(0.975);
+    }
+
+    .share-secondary-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .share-secondary-row .btn-secondary {
+      padding: 12px 12px;
+      min-height: 48px;
+      font-size: 0.9rem;
+    }
+
+    .btn-restart-subtle {
+      min-height: 48px;
+      background: rgba(255, 255, 255, 0.035);
+      border-color: rgba(255, 255, 255, 0.1);
+      color: var(--text-secondary);
     }
 
     .share-preview-box {
@@ -1456,13 +1576,7 @@
         padding: 28px 26px;
       }
       .result-actions {
-        flex-direction: row;
-      }
-      .result-actions .btn-primary {
-        flex: 1.3;
-      }
-      .result-actions .btn-secondary {
-        flex: 1;
+        flex-direction: column;
       }
       .review-header {
         flex-direction: row;
@@ -1550,6 +1664,10 @@
               <span class="hero-stat-val c-coral ltr-token">100%</span>
               <span class="hero-stat-lbl">عن مينا وبس</span>
             </div>
+          </div>
+
+          <div class="hero-name-wrap">
+            <input id="hero-name-input" class="hero-name-input" type="text" maxlength="28" placeholder="اكتب اسمك عشان نضيفه في نتيجتك (اختياري)" aria-label="اسمك (اختياري)" autocomplete="name" />
           </div>
 
           <button id="btn-start" class="btn-primary" type="button">
@@ -1708,21 +1826,43 @@
           </div>
         </div>
 
+        <div id="auto-send-status" class="auto-send-status" role="status" aria-live="polite"></div>
+
         <div class="share-name-row">
-          <label for="player-name-input" class="share-name-label">اكتب اسمك لو حابب يظهر في رسالة المشاركة (اختياري):</label>
+          <label for="player-name-input" class="share-name-label">اسمك عشان مينا يعرف دي نتيجة مين (اختياري):</label>
           <input id="player-name-input" class="share-name-input" type="text" maxlength="28" placeholder="مثلاً: يوسف، بيتر، مارينا..." autocomplete="name" />
         </div>
 
         <div class="result-actions">
-          <button id="btn-share" class="btn-primary" type="button">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          <button id="btn-whatsapp" class="btn-whatsapp" type="button">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.2h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.07c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.95-4.38-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.14.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.08.12.08.7-.16 1.38z"/>
             </svg>
-            <span id="btn-share-label">شارك نتيجتك</span>
+            <span id="btn-whatsapp-label">ابعت نتيجتك لمينا على واتساب</span>
           </button>
-          <button id="btn-restart" class="btn-secondary" type="button">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+          <div class="share-secondary-row">
+            <button id="btn-native-share" class="btn-secondary" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+              </svg>
+              <span>مشاركة سريعة</span>
+            </button>
+            <button id="btn-share" class="btn-secondary" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span id="btn-share-label">نسخ النتيجة</span>
+            </button>
+          </div>
+
+          <button id="btn-restart" class="btn-secondary btn-restart-subtle" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="23 4 23 10 17 10"></polyline>
               <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
             </svg>
@@ -1947,6 +2087,31 @@
       ];
 
       const STORAGE_KEY = "mina_quiz_best_score_v1";
+      const PLAYER_NAME_KEY = "mina_quiz_player_name_v1";
+
+      /* ============================================
+         إعدادات إرسال واستلام النتائج لمينا
+         - whatsappNumber: رقم واتساب بالصيغة الدولية بدون + أو مسافات (مثال: "201012345678")
+           لو تركته فاضي، واتساب هيفتح ويختار صاحبك اسمك من جهات الاتصال والرسالة جاهزة.
+         - formspreeUrl: رابط Formspree لإرسال كل نتيجة تلقائياً لإيميلك في الخلفية
+           مثال: "https://formspree.io/f/xxxxxxxx"
+         - googleForm: لإرسال كل نتيجة تلقائياً لـ Google Sheet عبر Google Form
+         ============================================ */
+      const RESULT_DELIVERY = {
+        siteUrl: "https://minanabil123.github.io/mina-quiz/",
+        whatsappNumber: "",
+        formspreeUrl: "",
+        googleForm: {
+          actionUrl: "",
+          fields: {
+            name: "",
+            score: "",
+            percent: "",
+            evaluation: "",
+            details: ""
+          }
+        }
+      };
 
       /* ============================================
          State Management
@@ -1959,6 +2124,7 @@
         transitioning: false,
         soundEnabled: true,
         reviewFilter: "all",
+        submittedRun: false,
         sessionQuestions: [],
         responses: []
       };
@@ -1973,13 +2139,17 @@
       };
 
       const el = {
+        heroNameInput: document.getElementById("hero-name-input"),
         btnStart: document.getElementById("btn-start"),
         btnHome: document.getElementById("btn-home"),
         btnNext: document.getElementById("btn-next"),
         btnNextLabel: document.getElementById("btn-next-label"),
+        btnWhatsapp: document.getElementById("btn-whatsapp"),
+        btnNativeShare: document.getElementById("btn-native-share"),
         btnShare: document.getElementById("btn-share"),
         btnShareLabel: document.getElementById("btn-share-label"),
         btnRestart: document.getElementById("btn-restart"),
+        autoSendStatus: document.getElementById("auto-send-status"),
         soundButtons: [
           document.getElementById("btn-sound-hero"),
           document.getElementById("btn-sound-quiz"),
@@ -2215,7 +2385,9 @@
         state.answered = false;
         state.transitioning = false;
         state.reviewFilter = "all";
+        state.submittedRun = false;
         state.responses = [];
+        syncPlayerName(el.heroNameInput ? el.heroNameInput.value : el.playerNameInput.value);
         // Keep exact requested order 1..20, shuffle answer options cleanly per run
         state.sessionQuestions = QUESTIONS.map((q) => ({
           ...q,
@@ -2223,6 +2395,8 @@
         }));
 
         el.liveScoreVal.textContent = "0";
+        el.autoSendStatus.className = "auto-send-status";
+        el.autoSendStatus.textContent = "";
         el.sharePreviewBox.classList.remove("is-visible");
         el.sharePreviewBox.textContent = "";
         showScreen("quiz");
@@ -2437,7 +2611,7 @@
         el.countAll.textContent = String(total);
         el.countCorrect.textContent = String(score);
         el.countWrong.textContent = String(wrong);
-        el.btnShareLabel.textContent = "شارك نتيجتك";
+        el.btnShareLabel.textContent = "نسخ النتيجة";
 
         // Emoji progress strip
         el.emojiGridStrip.innerHTML = "";
@@ -2473,6 +2647,9 @@
         // Sound & Confetti burst
         sfxFanfare(score >= 10);
         launchConfetti(evalData.confettiCount);
+
+        // Optional background delivery (runs only when Formspree or Google Form is configured)
+        submitResultIfConfigured();
       }
 
       function updateFilterTabs() {
@@ -2532,29 +2709,110 @@
       }
 
       /* ============================================
-         Share / Copy Result Summary
+         Share, WhatsApp & Optional Auto-Delivery
          ============================================ */
+      function readPlayerName() {
+        try {
+          return localStorage.getItem(PLAYER_NAME_KEY) || "";
+        } catch {
+          return "";
+        }
+      }
+
+      function savePlayerName(name) {
+        try {
+          if (name) {
+            localStorage.setItem(PLAYER_NAME_KEY, name);
+          } else {
+            localStorage.removeItem(PLAYER_NAME_KEY);
+          }
+        } catch {
+          // Storage unavailable inside sandboxed context
+        }
+      }
+
+      function syncPlayerName(rawValue) {
+        const clean = String(rawValue || "").slice(0, 28);
+        if (el.heroNameInput && el.heroNameInput.value !== clean) {
+          el.heroNameInput.value = clean;
+        }
+        if (el.playerNameInput && el.playerNameInput.value !== clean) {
+          el.playerNameInput.value = clean;
+        }
+        savePlayerName(clean.trim());
+        if (el.sharePreviewBox.classList.contains("is-visible") && state.responses.length > 0) {
+          el.sharePreviewBox.textContent = buildShareText();
+        }
+      }
+
       function buildShareText() {
         const total = QUESTIONS.length;
         const score = state.score;
         const pct = Math.round((score / total) * 100);
         const evalData = getEvaluation(score);
-        const name = el.playerNameInput.value.trim();
+        const name = (el.playerNameInput.value || "").trim();
 
         const row1 = state.responses.slice(0, 10).map((r) => (r.isCorrect ? "🟩" : "🟥")).join("");
         const row2 = state.responses.slice(10, 20).map((r) => (r.isCorrect ? "🟩" : "🟥")).join("");
 
         const intro = name ? `نتيجة ${name} في تحدي "تعرف مينا قد إيه؟" 🔥` : `نتيجتي في تحدي "تعرف مينا قد إيه؟" 🔥`;
-        return [
+        const lines = [
           intro,
           `📊 الدرجة: ${score} / ${total} (${pct}%)`,
           `💬 التقييم: ${evalData.title}`,
           "",
           row1,
-          row2,
-          "",
-          "MINA NABIL STUDIO • تحدي الـ 20 سؤال"
-        ].join("\n");
+          row2
+        ];
+
+        if (RESULT_DELIVERY.siteUrl) {
+          lines.push("", `جرّب التحدي: ${RESULT_DELIVERY.siteUrl}`);
+        } else {
+          lines.push("", "MINA NABIL STUDIO • تحدي الـ 20 سؤال");
+        }
+        return lines.join("\n");
+      }
+
+      function handleWhatsAppSend() {
+        sfxClick();
+        const text = buildShareText();
+        const cleanPhone = String(RESULT_DELIVERY.whatsappNumber || "").replace(/\D/g, "");
+        const url = cleanPhone
+          ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(text)}`
+          : `https://wa.me/?text=${encodeURIComponent(text)}`;
+
+        el.sharePreviewBox.textContent = text;
+        el.sharePreviewBox.classList.add("is-visible");
+
+        const win = window.open(url, "_blank", "noopener,noreferrer");
+        if (!win) {
+          window.location.href = url;
+        }
+        showToast(
+          cleanPhone ? "بيفتح شات مينا على واتساب..." : "اختار شات مينا في واتساب واضغط إرسال",
+          "💚"
+        );
+      }
+
+      async function handleNativeShare() {
+        sfxClick();
+        const text = buildShareText();
+        el.sharePreviewBox.textContent = text;
+        el.sharePreviewBox.classList.add("is-visible");
+
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: "نتيجة تحدي: تعرف مينا قد إيه؟",
+              text
+            });
+            showToast("تمت المشاركة بنجاح!", "🎉");
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+        }
+        await handleShare();
       }
 
       async function copyTextSafe(text) {
@@ -2594,13 +2852,80 @@
         el.sharePreviewBox.classList.add("is-visible");
 
         if (copied) {
-          el.btnShareLabel.textContent = "تم نسخ النتيجة ✓";
+          el.btnShareLabel.textContent = "تم النسخ ✓";
           showToast("اتنسخت النتيجة! ابعتها لمينا دلوقتي", "📋");
           setTimeout(() => {
-            el.btnShareLabel.textContent = "شارك نتيجتك";
+            el.btnShareLabel.textContent = "نسخ النتيجة";
           }, 2600);
         } else {
           showToast("حدد الملخص اللي ظهر تحت وانسخه", "📝");
+        }
+      }
+
+      function setAutoSendStatus(kind, message) {
+        el.autoSendStatus.className = `auto-send-status is-visible is-${kind}`;
+        el.autoSendStatus.textContent = message;
+      }
+
+      async function submitResultIfConfigured() {
+        const hasFormspree = Boolean(RESULT_DELIVERY.formspreeUrl && RESULT_DELIVERY.formspreeUrl.trim());
+        const gf = RESULT_DELIVERY.googleForm;
+        const hasGoogleForm = Boolean(gf && gf.actionUrl && gf.actionUrl.trim() && gf.fields && gf.fields.score);
+
+        if ((!hasFormspree && !hasGoogleForm) || state.submittedRun) return;
+        state.submittedRun = true;
+
+        const total = QUESTIONS.length;
+        const score = state.score;
+        const pct = Math.round((score / total) * 100);
+        const evalData = getEvaluation(score);
+        const playerName = (el.playerNameInput.value || "").trim() || "بدون اسم";
+        const wrongList = state.responses
+          .filter((r) => !r.isCorrect)
+          .map((r) => `س${r.id}: اختار "${r.selected}"`)
+          .join(" | ");
+        const detailsSummary = wrongList || "مفيش ولا غلطة (20/20)!";
+
+        setAutoSendStatus("sending", "جاري إرسال نتيجتك لمينا...");
+
+        try {
+          if (hasFormspree) {
+            const resp = await fetch(RESULT_DELIVERY.formspreeUrl.trim(), {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+              },
+              body: JSON.stringify({
+                name: playerName,
+                score: `${score} / ${total}`,
+                percentage: `${pct}%`,
+                evaluation: evalData.title,
+                correct: score,
+                wrong: total - score,
+                wrongDetails: detailsSummary,
+                timestamp: new Date().toLocaleString("ar-EG", { timeZone: "Africa/Cairo" })
+              })
+            });
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          } else if (hasGoogleForm) {
+            const formData = new URLSearchParams();
+            if (gf.fields.name) formData.append(gf.fields.name, playerName);
+            if (gf.fields.score) formData.append(gf.fields.score, `${score} / ${total}`);
+            if (gf.fields.percent) formData.append(gf.fields.percent, `${pct}%`);
+            if (gf.fields.evaluation) formData.append(gf.fields.evaluation, evalData.title);
+            if (gf.fields.details) formData.append(gf.fields.details, detailsSummary);
+            await fetch(gf.actionUrl.trim(), {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "application/x-www-form-urlencoded" },
+              body: formData.toString()
+            });
+          }
+          setAutoSendStatus("sent", "✓ تم تسجيل وإرسال نتيجتك لمينا تلقائياً");
+        } catch {
+          state.submittedRun = false;
+          setAutoSendStatus("error", "تعذر الإرسال التلقائي — ابعتها على واتساب تحت");
         }
       }
 
@@ -2718,7 +3043,14 @@
       el.btnStart.addEventListener("click", startQuiz);
       el.btnRestart.addEventListener("click", startQuiz);
       el.btnNext.addEventListener("click", goToNext);
+      el.btnWhatsapp.addEventListener("click", handleWhatsAppSend);
+      el.btnNativeShare.addEventListener("click", handleNativeShare);
       el.btnShare.addEventListener("click", handleShare);
+
+      if (el.heroNameInput) {
+        el.heroNameInput.addEventListener("input", (e) => syncPlayerName(e.target.value));
+      }
+      el.playerNameInput.addEventListener("input", (e) => syncPlayerName(e.target.value));
 
       el.btnHome.addEventListener("click", () => {
         sfxClick();
@@ -2756,6 +3088,7 @@
       });
 
       /* Initialize */
+      syncPlayerName(readPlayerName());
       syncSoundIcons();
       updateBestScoreBadge();
       resizeConfettiCanvas();
