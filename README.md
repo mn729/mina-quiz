@@ -3,7 +3,7 @@
 تحدي الـ 20 سؤال التفاعلي عن تفاصيل مينا وشخصيته واهتماماته — مصمم أساساً للموبايل (`Mobile-first`) وباللغة العربية (`RTL`).
 
 ## جرّب التحدي الآن
-https://minanabil123.github.io/mina-quiz/
+https://mn729.github.io/mina-quiz/
 
 ---
 MINA NABIL STUDIO
